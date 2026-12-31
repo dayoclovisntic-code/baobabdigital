@@ -1,1573 +1,264 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CD-Digital - Agence digitale à Dédougou</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <style>
-        /* ===== RESET & BASE ===== */
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #f4f7fa;
-            color: #1a2a3a;
-            line-height: 1.6;
-            transition: background-color 0.3s, color 0.3s;
-        }
-        :root {
-            --orange: #f39c12;
-            --orange-fonce: #e67e22;
-            --bleu: #2980b9;
-            --bleu-fonce: #1f618d;
-            --blanc: #ffffff;
-            --gris-clair: #ecf0f1;
-            --gris-texte: #2c3e50;
-            --vert: #27ae60;
-            --whatsapp: #25D366;
-            --whatsapp-fonce: #1ebe5a;
-        }
-        a { text-decoration: none; color: inherit; }
-
-        /* ===== MODE SOMBRE ===== */
-        body.dark-mode { background-color: #1a1a2e; color: #e0e0e0; }
-        body.dark-mode header { background: #16213e; }
-        body.dark-mode #accueil { background: linear-gradient(135deg, #16213e 0%, #0f3460 100%); }
-        body.dark-mode .hero h2 { color: #e0e0e0; }
-        body.dark-mode .hero p { color: #b0b0b0; }
-        body.dark-mode .service-card,
-        body.dark-mode .stat-item,
-        body.dark-mode .portfolio-item,
-        body.dark-mode .carte-pro,
-        body.dark-mode .formation-card,
-        body.dark-mode .projet-detail,
-        body.dark-mode .contact-wrapper,
-        body.dark-mode .modal-content,
-        body.dark-mode .projet-detail .info-bloc,
-        body.dark-mode .contact-form-container {
-            background: #16213e;
-            color: #e0e0e0;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
-        }
-        body.dark-mode .service-card h3,
-        body.dark-mode .carte-pro h3,
-        body.dark-mode .formation-card h3,
-        body.dark-mode .projet-detail h2,
-        body.dark-mode .stat-item .number,
-        body.dark-mode .modal-content h2,
-        body.dark-mode .projet-detail .info-bloc h4,
-        body.dark-mode #contact .contact-info h3,
-        body.dark-mode .portfolio-item .info h3,
-        body.dark-mode .contact-form-container h3 { color: #4fc3f7; }
-        body.dark-mode .service-card p,
-        body.dark-mode .formation-card p,
-        body.dark-mode .carte-pro .contact-info,
-        body.dark-mode .stat-item .label,
-        body.dark-mode .portfolio-item .info p,
-        body.dark-mode #contact .contact-info p { color: #b0b0b0; }
-        body.dark-mode .projet-detail .info-bloc { background: #0f3460; }
-        body.dark-mode .projet-detail .galerie img { background: #0f3460; }
-        body.dark-mode .modal-content form input,
-        body.dark-mode .modal-content form select,
-        body.dark-mode .contact-form input,
-        body.dark-mode .contact-form textarea,
-        body.dark-mode .newsletter-form input {
-            background: #0f3460;
-            color: #e0e0e0;
-            border-color: #4fc3f7;
-        }
-        body.dark-mode .contact-form input::placeholder,
-        body.dark-mode .contact-form textarea::placeholder,
-        body.dark-mode .newsletter-form input::placeholder { color: #888; }
-        body.dark-mode .projet-detail .back-link,
-        body.dark-mode #service-detail .back-link {
-            background: #0f3460;
-            color: #4fc3f7;
-        }
-        body.dark-mode .footer-professionnel { background: #0f0f1a; }
-
-        /* ===== BOUTON MODE SOMBRE ===== */
-        .theme-toggle {
-            background: rgba(255,255,255,0.15);
-            border: none;
-            color: var(--blanc);
-            font-size: 1.2rem;
-            cursor: pointer;
-            padding: 0.5rem 0.8rem;
-            border-radius: 50%;
-            transition: background 0.3s, transform 0.2s;
-            margin-left: 1rem;
-        }
-        .theme-toggle:hover { background: var(--orange); transform: scale(1.1); }
-
-        /* ===== BOUTON RETOUR EN HAUT ===== */
-        .back-to-top {
-            position: fixed;
-            bottom: 100px;
-            right: 30px;
-            width: 50px;
-            height: 50px;
-            background: var(--orange);
-            color: var(--blanc);
-            border: none;
-            border-radius: 50%;
-            font-size: 1.3rem;
-            cursor: pointer;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
-            display: none;
-            align-items: center;
-            justify-content: center;
-            transition: background 0.3s, transform 0.2s;
-            z-index: 2500;
-        }
-        .back-to-top:hover { background: var(--orange-fonce); transform: translateY(-5px); }
-        .back-to-top.visible { display: flex; }
-
-        /* ===== BOUTON WHATSAPP ===== */
-        .whatsapp-toggle {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            width: 60px;
-            height: 60px;
-            background: var(--whatsapp);
-            color: var(--blanc);
-            border: none;
-            border-radius: 50%;
-            font-size: 1.8rem;
-            cursor: pointer;
-            box-shadow: 0 5px 20px rgba(37, 211, 102, 0.5);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: background 0.3s, transform 0.2s, box-shadow 0.3s;
-            z-index: 2600;
-            text-decoration: none;
-            animation: whatsappPulse 2s infinite;
-        }
-        .whatsapp-toggle:hover {
-            background: var(--whatsapp-fonce);
-            transform: scale(1.1);
-            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.7);
-        }
-        .whatsapp-toggle .tooltip {
-            position: absolute;
-            right: 75px;
-            top: 50%;
-            transform: translateY(-50%);
-            background: var(--gris-texte);
-            color: var(--blanc);
-            padding: 0.5rem 1rem;
-            border-radius: 30px;
-            font-size: 0.85rem;
-            white-space: nowrap;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.3s;
-            font-weight: 600;
-        }
-        .whatsapp-toggle:hover .tooltip { opacity: 1; }
-
-        @keyframes whatsappPulse {
-            0% { box-shadow: 0 5px 20px rgba(37, 211, 102, 0.5), 0 0 0 0 rgba(37, 211, 102, 0.6); }
-            70% { box-shadow: 0 5px 20px rgba(37, 211, 102, 0.5), 0 0 0 15px rgba(37, 211, 102, 0); }
-            100% { box-shadow: 0 5px 20px rgba(37, 211, 102, 0.5), 0 0 0 0 rgba(37, 211, 102, 0); }
-        }
-
-        /* ===== HEADER ===== */
-        header {
-            background: var(--bleu);
-            color: var(--blanc);
-            padding: 0.8rem 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-        }
-        .header-right { display: flex; align-items: center; gap: 1rem; }
-        .logo h1 { font-size: 1.8rem; font-weight: 700; letter-spacing: 1px; }
-        .logo span { color: var(--orange); }
-
-        .menu-toggle {
-            display: none;
-            font-size: 1.8rem;
-            cursor: pointer;
-            color: var(--blanc);
-            padding: 0.2rem 0.5rem;
-            border-radius: 5px;
-            transition: background 0.3s;
-        }
-        .menu-toggle:hover { background: rgba(255,255,255,0.2); }
-
-        nav ul { list-style: none; display: flex; gap: 1.5rem; flex-wrap: wrap; }
-        nav ul li a {
-            color: var(--blanc);
-            font-weight: 600;
-            padding: 0.5rem 0.8rem;
-            border-radius: 30px;
-            transition: background 0.3s, color 0.3s;
-            font-size: 1rem;
-            cursor: pointer;
-        }
-        nav ul li a:hover,
-        nav ul li a.active { background: var(--orange); color: var(--blanc); }
-
-        /* ===== SIDEBAR ===== */
-        .sidebar {
-            position: fixed;
-            top: 0;
-            left: -300px;
-            width: 280px;
-            height: 100%;
-            background: var(--bleu-fonce);
-            color: var(--blanc);
-            padding: 2rem 1.5rem;
-            transition: left 0.3s ease;
-            z-index: 2000;
-            overflow-y: auto;
-            box-shadow: 2px 0 15px rgba(0,0,0,0.3);
-        }
-        .sidebar.open { left: 0; }
-        .sidebar-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 2rem;
-            border-bottom: 1px solid rgba(255,255,255,0.2);
-            padding-bottom: 1rem;
-        }
-        .sidebar-header h2 { font-size: 1.8rem; font-weight: 700; }
-        .sidebar-header h2 span { color: var(--orange); }
-        .close-sidebar { font-size: 2rem; cursor: pointer; color: var(--blanc); transition: color 0.3s; }
-        .close-sidebar:hover { color: var(--orange); }
-        .sidebar ul { list-style: none; padding: 0; }
-        .sidebar ul li { margin-bottom: 1.2rem; }
-        .sidebar ul li a {
-            color: var(--blanc);
-            font-size: 1.1rem;
-            font-weight: 500;
-            display: flex;
-            align-items: center;
-            gap: 0.8rem;
-            padding: 0.5rem 0.8rem;
-            border-radius: 8px;
-            transition: background 0.3s, color 0.3s;
-        }
-        .sidebar ul li a:hover,
-        .sidebar ul li a.active { background: var(--orange); color: var(--blanc); }
-        .sidebar ul li a i { width: 1.8rem; text-align: center; }
-
-        .overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0,0,0,0.5);
-            z-index: 1999;
-            display: none;
-        }
-        .overlay.active { display: block; }
-
-        /* ===== PAGES ===== */
-        .page {
-            display: none;
-            padding: 3rem 5%;
-            max-width: 1400px;
-            margin: 0 auto;
-            animation: fadeIn 0.5s ease;
-        }
-        .page.active { display: block; }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        #accueil {
-            background: linear-gradient(135deg, var(--blanc) 0%, var(--gris-clair) 100%);
-            border-radius: 20px;
-            margin-top: 1rem;
-            padding: 3rem 5%;
-        }
-        .hero { text-align: center; padding: 1rem 0; }
-        .hero h2 { font-size: 3rem; color: var(--bleu); }
-        .hero h2 span { color: var(--orange); }
-        .hero p { font-size: 1.3rem; max-width: 700px; margin: 1rem auto; color: var(--gris-texte); }
-        .cta-button {
-            display: inline-block;
-            background: var(--orange);
-            color: var(--blanc);
-            padding: 0.8rem 2.5rem;
-            border-radius: 50px;
-            font-weight: 700;
-            font-size: 1.1rem;
-            transition: background 0.3s, transform 0.2s;
-            margin-top: 1rem;
-            border: none;
-            cursor: pointer;
-        }
-        .cta-button:hover { background: var(--orange-fonce); transform: scale(1.05); }
-
-        /* ===== SERVICES ===== */
-        .services-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 2rem;
-            margin-top: 2rem;
-        }
-        .service-card {
-            background: var(--blanc);
-            border-radius: 15px;
-            padding: 2rem;
-            text-align: center;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
-            transition: transform 0.3s, box-shadow 0.3s;
-            border-bottom: 4px solid var(--bleu);
-            cursor: pointer;
-        }
-        .service-card:hover { transform: translateY(-6px); box-shadow: 0 12px 30px rgba(0,0,0,0.15); }
-        .service-card i { font-size: 3rem; color: var(--orange); margin-bottom: 1rem; }
-        .service-card h3 { color: var(--bleu); margin-bottom: 0.5rem; }
-        .service-card p { color: var(--gris-texte); font-size: 0.95rem; }
-
-        /* ===== STATISTIQUES ===== */
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 2rem;
-            margin-top: 2rem;
-            text-align: center;
-        }
-        .stat-item {
-            background: var(--blanc);
-            padding: 2rem 1rem;
-            border-radius: 15px;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
-            border-top: 5px solid var(--orange);
-        }
-        .stat-item .number { font-size: 3rem; font-weight: 700; color: var(--bleu); }
-        .stat-item .label { font-size: 1rem; color: var(--gris-texte); margin-top: 0.3rem; }
-        .stat-item .progress-wrapper {
-            margin-top: 1rem;
-            background: var(--gris-clair);
-            border-radius: 30px;
-            height: 12px;
-            overflow: hidden;
-        }
-        .stat-item .progress-bar {
-            height: 100%;
-            background: var(--orange);
-            border-radius: 30px;
-            width: 0%;
-            transition: width 1.5s ease;
-        }
-
-        /* ===== PORTFOLIO ===== */
-        .portfolio-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 2rem;
-            margin-top: 2rem;
-        }
-        .portfolio-item {
-            background: var(--blanc);
-            border-radius: 15px;
-            overflow: hidden;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
-            transition: transform 0.3s, box-shadow 0.3s;
-            border-bottom: 5px solid var(--orange);
-            cursor: pointer;
-        }
-        .portfolio-item:hover { transform: translateY(-8px); box-shadow: 0 12px 30px rgba(0,0,0,0.15); }
-        .portfolio-item img { width: 100%; height: 200px; object-fit: cover; background: var(--gris-clair); }
-        .portfolio-item .info { padding: 1.2rem; }
-        .portfolio-item .info h3 { color: var(--bleu); margin-bottom: 0.3rem; }
-
-        /* ===== PROJET DÉTAILLÉ ===== */
-        .projet-detail {
-            background: var(--blanc);
-            border-radius: 20px;
-            padding: 2rem;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
-            margin-top: 1rem;
-        }
-        .projet-detail .back-link {
-            display: inline-block;
-            background: var(--gris-clair);
-            padding: 0.6rem 1.5rem;
-            border-radius: 30px;
-            color: var(--bleu);
-            font-weight: 600;
-            margin-bottom: 1.5rem;
-            cursor: pointer;
-            transition: background 0.3s;
-        }
-        .projet-detail .back-link:hover { background: #d5dbdb; }
-        .projet-detail h2 { color: var(--bleu); font-size: 2rem; margin-bottom: 1rem; }
-        .projet-detail .galerie {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 1rem;
-            margin: 1.5rem 0;
-        }
-        .projet-detail .galerie img {
-            width: 100%;
-            height: 180px;
-            object-fit: cover;
-            border-radius: 12px;
-            background: var(--gris-clair);
-            transition: transform 0.3s;
-            cursor: pointer;
-        }
-        .projet-detail .galerie img:hover { transform: scale(1.03); }
-        .projet-detail .infos-projet {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 1.5rem;
-            margin: 1.5rem 0;
-        }
-        .projet-detail .infos-projet .info-bloc {
-            background: var(--gris-clair);
-            border-radius: 12px;
-            padding: 1rem 1.2rem;
-        }
-        .projet-detail .infos-projet .info-bloc h4 {
-            color: var(--bleu);
-            margin-bottom: 0.5rem;
-            font-size: 1rem;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-        .projet-detail .infos-projet .info-bloc ul { list-style: none; padding: 0; }
-        .projet-detail .infos-projet .info-bloc ul li { padding: 0.2rem 0; font-size: 0.95rem; }
-        .projet-detail .infos-projet .info-bloc ul li i { color: var(--orange); width: 1.4rem; }
-        .projet-detail .btn-voir-projet {
-            display: inline-block;
-            background: var(--bleu);
-            color: var(--blanc);
-            padding: 0.7rem 1.8rem;
-            border-radius: 50px;
-            font-weight: 600;
-            margin-top: 1rem;
-            transition: background 0.3s, transform 0.2s;
-        }
-        .projet-detail .btn-voir-projet:hover { background: var(--bleu-fonce); transform: scale(1.03); }
-
-        /* ===== ÉQUIPE ===== */
-        .team-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 2rem;
-            margin-top: 2rem;
-        }
-        .carte-pro {
-            background: var(--blanc);
-            border-radius: 20px;
-            padding: 1.5rem;
-            text-align: center;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
-            border: 1px solid #e0e7ef;
-            transition: transform 0.3s;
-            cursor: pointer;
-        }
-        .carte-pro:hover { transform: scale(1.03); }
-        .carte-pro .avatar {
-            width: 100px;
-            height: 100px;
-            border-radius: 50%;
-            background: var(--bleu);
-            color: var(--blanc);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 2.5rem;
-            margin: 0 auto 0.8rem;
-        }
-        .carte-pro h3 { color: var(--bleu); margin-bottom: 0.2rem; }
-        .carte-pro .poste { color: var(--orange); font-weight: 600; font-size: 0.9rem; }
-        .carte-pro .contact-info { margin-top: 0.8rem; font-size: 0.9rem; color: var(--gris-texte); }
-        .carte-pro .contact-info i { margin: 0 0.2rem; color: var(--bleu); }
-
-        /* ===== FORMATIONS ===== */
-        .formation-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            margin-top: 2rem;
-        }
-        .formation-card {
-            background: var(--blanc);
-            border-radius: 15px;
-            padding: 1.8rem;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
-            border-left: 8px solid var(--orange);
-            transition: transform 0.3s, box-shadow 0.3s;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-        .formation-card:hover { transform: translateY(-5px); box-shadow: 0 12px 30px rgba(0,0,0,0.12); }
-        .formation-card h3 { color: var(--bleu); margin-bottom: 0.5rem; }
-        .formation-card .meta {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.8rem;
-            margin: 0.8rem 0;
-            font-size: 0.9rem;
-            color: var(--gris-texte);
-        }
-        .formation-card .meta span { display: inline-flex; align-items: center; gap: 0.3rem; }
-        .formation-card .meta i { color: var(--orange); }
-        .formation-card .prix { font-size: 1.3rem; font-weight: 700; color: var(--bleu); margin: 0.5rem 0; }
-        .formation-card .prix small { font-size: 0.8rem; font-weight: 400; color: var(--gris-texte); }
-        .formation-card .btn-inscription {
-            display: inline-block;
-            background: var(--vert);
-            color: var(--blanc);
-            padding: 0.7rem 1.5rem;
-            border-radius: 50px;
-            font-weight: 600;
-            text-align: center;
-            margin-top: 1rem;
-            border: none;
-            cursor: pointer;
-            transition: background 0.3s, transform 0.2s;
-            align-self: flex-start;
-        }
-        .formation-card .btn-inscription:hover { background: #219653; transform: scale(1.03); }
-        .formation-card .btn-inscription i { margin-right: 0.4rem; }
-
-        /* ===== CONTACT ===== */
-        #contact .contact-wrapper {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 2rem;
-            margin-top: 2rem;
-            background: var(--blanc);
-            border-radius: 20px;
-            padding: 2rem;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
-        }
-        #contact .contact-info { flex: 1 1 300px; }
-        #contact .contact-info h3 { color: var(--bleu); margin-bottom: 1rem; }
-        #contact .contact-info p { margin: 0.5rem 0; }
-        #contact .contact-info i { color: var(--orange); width: 1.8rem; }
-        .map-container { flex: 2 1 400px; min-height: 300px; }
-        .map-container iframe { width: 100%; height: 100%; min-height: 300px; border-radius: 15px; border: none; }
-
-        /* ===== FORMULAIRE DE CONTACT ===== */
-        .contact-form-container {
-            margin-top: 2rem;
-            background: var(--blanc);
-            border-radius: 20px;
-            padding: 2rem;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
-        }
-        .contact-form-container h3 { color: var(--bleu); margin-bottom: 1.5rem; font-size: 1.5rem; }
-        .contact-form { display: flex; flex-direction: column; gap: 1rem; }
-        .contact-form .form-row { display: flex; gap: 1rem; flex-wrap: wrap; }
-        .contact-form .form-row input { flex: 1 1 200px; }
-        .contact-form input,
-        .contact-form textarea {
-            padding: 0.9rem;
-            border: 1px solid #ccc;
-            border-radius: 10px;
-            font-family: inherit;
-            font-size: 1rem;
-            transition: border-color 0.3s, background 0.3s;
-        }
-        .contact-form input:focus,
-        .contact-form textarea:focus {
-            outline: none;
-            border-color: var(--bleu);
-            box-shadow: 0 0 0 3px rgba(41,128,185,0.1);
-        }
-        .contact-form textarea { resize: vertical; min-height: 120px; }
-        .contact-form button {
-            background: var(--orange);
-            color: var(--blanc);
-            padding: 0.9rem 2rem;
-            border: none;
-            border-radius: 50px;
-            font-weight: 700;
-            font-size: 1rem;
-            cursor: pointer;
-            transition: background 0.3s, transform 0.2s;
-            align-self: flex-start;
-        }
-        .contact-form button:hover { background: var(--orange-fonce); transform: scale(1.03); }
-
-        /* ===== NEWSLETTER ===== */
-        .newsletter-section {
-            max-width: 1400px;
-            margin: 0 auto 2rem;
-            background: rgba(255,255,255,0.05);
-            border-radius: 15px;
-            padding: 1.5rem 2rem;
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 1rem;
-        }
-        .newsletter-section .newsletter-text h4 { color: var(--orange); font-size: 1.2rem; margin-bottom: 0.3rem; }
-        .newsletter-section .newsletter-text p { font-size: 0.9rem; opacity: 0.85; }
-        .newsletter-form { display: flex; flex-wrap: wrap; gap: 0.5rem; flex: 1 1 300px; max-width: 450px; }
-        .newsletter-form input {
-            flex: 1 1 200px;
-            padding: 0.7rem 1rem;
-            border: none;
-            border-radius: 30px;
-            font-family: inherit;
-            font-size: 0.95rem;
-        }
-        .newsletter-form button {
-            background: var(--orange);
-            color: var(--blanc);
-            border: none;
-            padding: 0.7rem 1.5rem;
-            border-radius: 30px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background 0.3s, transform 0.2s;
-        }
-        .newsletter-form button:hover { background: var(--orange-fonce); transform: scale(1.03); }
-
-        /* ===== SERVICE DETAIL ===== */
-        #service-detail .back-link {
-            display: inline-block;
-            background: var(--gris-clair);
-            padding: 0.6rem 1.5rem;
-            border-radius: 30px;
-            color: var(--bleu);
-            font-weight: 600;
-            margin-bottom: 2rem;
-            cursor: pointer;
-            transition: background 0.3s;
-        }
-        #service-detail .back-link:hover { background: #d5dbdb; }
-        #service-detail .detail-content {
-            background: var(--blanc);
-            border-radius: 20px;
-            padding: 2rem;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
-        }
-        #service-detail .detail-content i { font-size: 4rem; color: var(--orange); margin-bottom: 1rem; }
-        #service-detail .detail-content h2 { color: var(--bleu); margin-bottom: 1rem; }
-        #service-detail .detail-content p { margin: 0.8rem 0; }
-        #service-detail .detail-content ul { list-style: none; padding-left: 0; }
-        #service-detail .detail-content ul li { padding: 0.3rem 0; }
-        #service-detail .detail-content ul li i { font-size: 1rem; width: 1.8rem; color: var(--orange); }
-
-        /* ===== FOOTER ===== */
-        .footer-professionnel {
-            background: var(--bleu-fonce);
-            color: var(--blanc);
-            padding: 3rem 2rem 1.5rem;
-            margin-top: 2rem;
-        }
-        .footer-container {
-            max-width: 1400px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: 2fr 1fr 1.5fr 1.5fr;
-            gap: 2rem;
-        }
-        .footer-col h3 { font-size: 1.8rem; font-weight: 700; margin-bottom: 0.8rem; }
-        .footer-col h3 span { color: var(--orange); }
-        .footer-col h4 {
-            font-size: 1.1rem;
-            font-weight: 600;
-            margin-bottom: 1rem;
-            color: var(--orange);
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-        .footer-description { font-size: 0.95rem; opacity: 0.9; line-height: 1.7; }
-        .footer-col ul { list-style: none; padding: 0; }
-        .footer-col ul li { margin-bottom: 0.5rem; }
-        .footer-col ul li a { color: var(--blanc); opacity: 0.85; transition: opacity 0.3s, color 0.3s; }
-        .footer-col ul li a:hover { opacity: 1; color: var(--orange); }
-        .footer-contact li { display: flex; align-items: center; gap: 0.6rem; opacity: 0.9; font-size: 0.95rem; }
-        .footer-contact li i { width: 1.4rem; color: var(--orange); }
-        .socials { display: flex; gap: 1rem; margin-bottom: 1.2rem; }
-        .socials a {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            background: rgba(255,255,255,0.1);
-            color: var(--blanc);
-            font-size: 1.2rem;
-            transition: background 0.3s, color 0.3s, transform 0.2s;
-        }
-        .socials a:hover { background: var(--orange); color: var(--blanc); transform: scale(1.05); }
-        .footer-copyright { border-top: 1px solid rgba(255,255,255,0.15); padding-top: 1rem; margin-top: 0.5rem; }
-        .footer-copyright p { opacity: 0.8; font-size: 0.9rem; }
-        @media (max-width: 992px) { .footer-container { grid-template-columns: 1fr 1fr; gap: 2rem; } }
-        @media (max-width: 576px) {
-            .footer-container { grid-template-columns: 1fr; text-align: center; }
-            .footer-contact li { justify-content: center; }
-            .socials { justify-content: center; }
-            .newsletter-section { flex-direction: column; text-align: center; }
-            .newsletter-form { justify-content: center; }
-        }
-
-        /* ===== MODAL ===== */
-        .modal {
-            display: none;
-            position: fixed;
-            z-index: 3000;
-            left: 0;
-            top: 0;
-            width: 100%;
-            height: 100%;
-            overflow: auto;
-            background-color: rgba(0,0,0,0.6);
-            animation: fadeIn 0.3s;
-        }
-        .modal-content {
-            background-color: var(--blanc);
-            margin: 5% auto;
-            padding: 2rem;
-            border-radius: 20px;
-            max-width: 700px;
-            width: 90%;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-            position: relative;
-            animation: slideDown 0.4s;
-        }
-        .modal-content .close {
-            position: absolute;
-            top: 15px;
-            right: 25px;
-            font-size: 2rem;
-            font-weight: bold;
-            color: var(--gris-texte);
-            cursor: pointer;
-            transition: color 0.3s;
-        }
-        .modal-content .close:hover { color: var(--orange); }
-        .modal-content h2 { color: var(--bleu); margin-bottom: 1rem; }
-        .modal-content .detail-item { margin: 0.8rem 0; }
-        .modal-content .detail-item i { color: var(--orange); width: 1.8rem; }
-        .modal-content form { margin-top: 1.5rem; display: flex; flex-direction: column; gap: 0.8rem; }
-        .modal-content form input,
-        .modal-content form select {
-            padding: 0.8rem;
-            border: 1px solid #ccc;
-            border-radius: 8px;
-            font-family: inherit;
-            font-size: 1rem;
-        }
-        .modal-content form button {
-            background: var(--vert);
-            color: var(--blanc);
-            padding: 0.8rem;
-            border: none;
-            border-radius: 8px;
-            font-weight: 700;
-            cursor: pointer;
-            transition: background 0.3s;
-        }
-        .modal-content form button:hover { background: #219653; }
-
-        @keyframes slideDown {
-            from { transform: translateY(-50px); opacity: 0; }
-            to { transform: translateY(0); opacity: 1; }
-        }
-
-        /* ===== RESPONSIVE ===== */
-        @media (max-width: 768px) {
-            header { flex-direction: row; justify-content: space-between; padding: 0.6rem 1rem; }
-            .menu-toggle { display: block; order: 1; }
-            nav { display: none; }
-            .logo { order: 2; flex: 1; text-align: center; }
-            .logo h1 { font-size: 1.5rem; }
-            .header-right { order: 3; }
-            .hero h2 { font-size: 2.2rem; }
-            .page { padding: 2rem 3%; }
-            .modal-content { margin: 10% auto; padding: 1.5rem; }
-        }
-        @media (max-width: 480px) {
-            .logo h1 { font-size: 1.3rem; }
-            .theme-toggle { font-size: 1rem; padding: 0.4rem 0.6rem; }
-            .whatsapp-toggle { bottom: 20px; right: 20px; width: 55px; height: 55px; font-size: 1.6rem; }
-            .whatsapp-toggle .tooltip { display: none; }
-            .back-to-top { bottom: 90px; right: 20px; width: 45px; height: 45px; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07845b">
+<meta name="description" content="BAOBAB DIGITAL : création graphique, identité visuelle et développement web à Dédougou.">
+<title>BAOBAB DIGITAL | Création & Digital</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<!-- ===== HEADER ===== -->
-<header>
-    <div class="menu-toggle" id="menuToggle">
-        <i class="fas fa-bars"></i>
-    </div>
-    <div class="logo">
-        <h1>CD-<span>Digital</span></h1>
-    </div>
-    <div class="header-right">
-        <nav>
-            <ul>
-                <li><a href="#accueil" class="active"><i class="fas fa-home"></i> Accueil</a></li>
-                <li><a href="#portfolio"><i class="fas fa-briefcase"></i> Portfolio</a></li>
-                <li><a href="#equipe"><i class="fas fa-users"></i> Équipe</a></li>
-                <li><a href="#formations"><i class="fas fa-graduation-cap"></i> Formations</a></li>
-                <li><a href="#stats"><i class="fas fa-chart-bar"></i> Statistiques</a></li>
-                <li><a href="#contact"><i class="fas fa-envelope"></i> Contact</a></li>
-            </ul>
-        </nav>
-        <button class="theme-toggle" id="themeToggle" title="Basculer le mode sombre/clair">
-            <i class="fas fa-moon"></i>
-        </button>
-    </div>
+<header class="header">
+  <a href="#accueil" class="brand">
+    <span class="brand-icon">B</span>
+    <span>BAOBAB <small>DIGITAL</small></span>
+  </a>
+
+  <button class="menu-btn" id="menuBtn" aria-label="Ouvrir le menu" aria-expanded="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M4 7h16M4 12h16M4 17h16"/>
+    </svg>
+  </button>
+
+  <nav id="nav">
+    <a href="#accueil">Accueil</a>
+    <a href="#apropos">À propos</a>
+    <a href="#services">Services</a>
+    <a href="#portfolio">Portfolio</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <button id="themeBtn" class="theme-btn" aria-label="Changer de thème">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="4"/>
+      <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>
+    </svg>
+  </button>
 </header>
 
-<!-- ===== SIDEBAR (mobile) ===== -->
-<div id="sidebar" class="sidebar">
-    <div class="sidebar-header">
-        <h2>CD-<span>Digital</span></h2>
-        <span class="close-sidebar" id="closeSidebar">&times;</span>
+<main>
+<section class="hero" id="accueil">
+  <div class="hero-content">
+    <span class="tag">AGENCE DIGITALE & CRÉATIVE</span>
+    <h1>Le digital au service de <span>vos idées.</span></h1>
+    <p>Nous transformons vos idées en créations visuelles et solutions digitales professionnelles.</p>
+    <div class="actions">
+      <a class="btn" href="#portfolio">Découvrir nos projets</a>
+      <a class="btn outline" href="https://wa.me/22673390711" target="_blank" rel="noopener">Nous contacter</a>
     </div>
-    <ul>
-        <li><a href="#accueil"><i class="fas fa-home"></i> Accueil</a></li>
-        <li><a href="#portfolio"><i class="fas fa-briefcase"></i> Portfolio</a></li>
-        <li><a href="#equipe"><i class="fas fa-users"></i> Équipe</a></li>
-        <li><a href="#formations"><i class="fas fa-graduation-cap"></i> Formations</a></li>
-        <li><a href="#stats"><i class="fas fa-chart-bar"></i> Statistiques</a></li>
-        <li><a href="#contact"><i class="fas fa-envelope"></i> Contact</a></li>
-    </ul>
-</div>
-<div class="overlay" id="overlay"></div>
+  </div>
 
-<!-- ===== BOUTON RETOUR EN HAUT ===== -->
-<button class="back-to-top" id="backToTop" title="Retour en haut">
-    <i class="fas fa-arrow-up"></i>
-</button>
-
-<!-- ===== BOUTON WHATSAPP ===== -->
-<a href="https://wa.me/22673390711?text=Bonjour%20CD-Digital%2C%20je%20souhaite%20avoir%20plus%20d'informations." 
-   class="whatsapp-toggle" 
-   target="_blank" 
-   rel="noopener" 
-   title="Discuter sur WhatsApp">
-    <i class="fab fa-whatsapp"></i>
-    <span class="tooltip">Discuter sur WhatsApp</span>
-</a>
-
-<!-- ===== PAGES ===== -->
-<section id="accueil" class="page active">
-    <div class="hero">
-        <h2>Bienvenue chez <span>CD-Digital</span></h2>
-        <p>Votre partenaire digital à Dédougou. Créativité, innovation et excellence au service de vos projets.</p>
-        <button class="cta-button" data-page="contact">Contactez-nous</button>
+  <div class="hero-visual">
+    <div class="visual-card">
+      <div class="visual-logo">B</div>
+      <h2>BAOBAB DIGITAL</h2>
+      <p>Créativité · Innovation · Digital</p>
+      <div class="visual-line"></div>
+      <strong>Vos idées prennent vie.</strong>
     </div>
-
-    <div style="margin-top: 3rem;">
-        <h3 style="text-align:center; color: var(--bleu); font-size: 2rem; margin-bottom: 1.5rem;">Nos services en un coup d'œil</h3>
-        <div class="services-grid">
-            <div class="service-card" data-service="devweb">
-                <i class="fas fa-code"></i>
-                <h3>Développement Web</h3>
-                <p>Création de sites et applications sur mesure.</p>
-            </div>
-            <div class="service-card" data-service="marketing">
-                <i class="fas fa-chart-line"></i>
-                <h3>Marketing Digital</h3>
-                <p>Stratégies SEO, réseaux sociaux, publicité.</p>
-            </div>
-            <div class="service-card" data-service="design">
-                <i class="fas fa-paint-brush"></i>
-                <h3>Design UI/UX</h3>
-                <p>Interfaces intuitives et design centré utilisateur.</p>
-            </div>
-            <div class="service-card" data-service="conseil">
-                <i class="fas fa-handshake"></i>
-                <h3>Conseil Stratégique</h3>
-                <p>Accompagnement dans votre transformation digitale.</p>
-            </div>
-        </div>
-        <div style="text-align:center; margin-top: 2rem;">
-            <a href="#accueil" style="display:inline-block; background: var(--bleu); color:var(--blanc); padding:0.8rem 2rem; border-radius:50px; font-weight:600; transition: background 0.3s;">Découvrez nos prestations</a>
-        </div>
-    </div>
+  </div>
 </section>
 
-<section id="service-detail" class="page">
-    <div class="back-link" data-page="accueil"><i class="fas fa-arrow-left"></i> Retour à l'accueil</div>
-    <div class="detail-content" id="serviceDetailContent"></div>
+<section class="section about" id="apropos">
+  <div class="section-heading">
+    <span class="tag">QUI SOMMES-NOUS ?</span>
+    <h2>À propos de <span>nous</span></h2>
+  </div>
+  <p class="about-text">
+    BAOBAB DIGITAL est une agence spécialisée dans la création graphique et le développement web.
+    Nous accompagnons les particuliers, entreprises et organisations dans la valorisation de leur image.
+  </p>
 </section>
 
-<section id="portfolio" class="page">
-    <h2 style="color: var(--bleu);"><i class="fas fa-briefcase" style="color: var(--orange);"></i> Notre Portfolio</h2>
-    <p>Cliquez sur une carte pour découvrir le projet en détail.</p>
-    <div class="portfolio-grid">
-        <div class="portfolio-item" data-projet="1">
-            <img src="https://via.placeholder.com/400x200/2980b9/ffffff?text=Site+E-commerce" alt="E-commerce">
-            <div class="info"><h3>Boutique en ligne</h3><p>Plateforme de vente complète avec paiement mobile.</p></div>
-        </div>
-        <div class="portfolio-item" data-projet="2">
-            <img src="https://via.placeholder.com/400x200/f39c12/ffffff?text=Application+Mobile" alt="App santé">
-            <div class="info"><h3>Application de santé</h3><p>Suivi des patients et rendez-vous en temps réel.</p></div>
-        </div>
-        <div class="portfolio-item" data-projet="3">
-            <img src="https://via.placeholder.com/400x200/1f618d/ffffff?text=Site+Institutionnel" alt="Site mairie">
-            <div class="info"><h3>Site Mairie de Dédougou</h3><p>Refonte du site officiel avec espace citoyen.</p></div>
-        </div>
-        <div class="portfolio-item" data-projet="4">
-            <img src="https://via.placeholder.com/400x200/e67e22/ffffff?text=Dashboard" alt="Dashboard">
-            <div class="info"><h3>Dashboard Analytique</h3><p>Tableau de bord pour le suivi des données agricoles.</p></div>
-        </div>
-    </div>
+<section class="section" id="services">
+  <div class="section-heading">
+    <span class="tag">NOS COMPÉTENCES</span>
+    <h2>Nos <span>services</span></h2>
+    <p>Des solutions créatives adaptées à vos besoins.</p>
+  </div>
+
+  <div class="services-grid">
+
+    <article class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="4" y="3" width="16" height="18" rx="2"/>
+          <path d="M8 8h8M8 12h8M8 16h5"/>
+        </svg>
+      </div>
+      <h3>Affiches publicitaires</h3>
+      <p>Des affiches modernes pour valoriser vos activités et événements.</p>
+    </article>
+
+    <article class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 3 21 12 12 21 3 12 12 3Z"/>
+          <circle cx="12" cy="12" r="3"/>
+        </svg>
+      </div>
+      <h3>Création de logos</h3>
+      <p>Des logos uniques pour construire votre identité visuelle.</p>
+    </article>
+
+    <article class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/>
+        </svg>
+      </div>
+      <h3>Identité visuelle</h3>
+      <p>Une image cohérente et professionnelle pour votre marque.</p>
+    </article>
+
+    <article class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="2.5" y="3.5" width="19" height="17" rx="2"/>
+          <path d="M2.5 8h19M7 5.8h.1M10 5.8h.1"/>
+        </svg>
+      </div>
+      <h3>Sites web</h3>
+      <p>Des sites web modernes, responsives et accessibles.</p>
+    </article>
+
+    <article class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 4h16v16H4z"/>
+          <path d="M8 8h8M8 12h5M8 16h8"/>
+        </svg>
+      </div>
+      <h3>Communication digitale</h3>
+      <p>Des supports visuels pour votre communication en ligne.</p>
+    </article>
+
+    <article class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 5v14M5 12h14"/>
+          <circle cx="12" cy="12" r="9"/>
+        </svg>
+      </div>
+      <h3>Autres services</h3>
+      <p>Des solutions numériques selon vos différents projets.</p>
+    </article>
+
+  </div>
 </section>
 
-<!-- Projet 1 -->
-<section id="projet-1" class="page">
-    <div class="projet-detail">
-        <div class="back-link" data-page="portfolio"><i class="fas fa-arrow-left"></i> Retour au portfolio</div>
-        <h2>Boutique en ligne</h2>
-        <p><strong>Plateforme e-commerce complète avec gestion de stock, paiement via Mobile Money et livraison intégrée.</strong></p>
-        <div class="galerie">
-            <img src="https://via.placeholder.com/400x300/2980b9/ffffff?text=Accueil+E-commerce" alt="Accueil">
-            <img src="https://via.placeholder.com/400x300/f39c12/ffffff?text=Page+Produit" alt="Produit">
-            <img src="https://via.placeholder.com/400x300/1f618d/ffffff?text=Panier" alt="Panier">
-            <img src="https://via.placeholder.com/400x300/e67e22/ffffff?text=Paiement" alt="Paiement">
-        </div>
-        <div class="infos-projet">
-            <div class="info-bloc">
-                <h4><i class="fas fa-info-circle"></i> Détails</h4>
-                <ul>
-                    <li><i class="fas fa-user"></i> Client : Entreprise XYZ</li>
-                    <li><i class="far fa-calendar-alt"></i> Année : 2025</li>
-                    <li><i class="fas fa-clock"></i> Durée : 3 mois</li>
-                    <li><i class="fas fa-tag"></i> Catégorie : E-commerce</li>
-                </ul>
-            </div>
-            <div class="info-bloc">
-                <h4><i class="fas fa-code"></i> Technologies</h4>
-                <ul>
-                    <li><i class="fas fa-check"></i> React</li>
-                    <li><i class="fas fa-check"></i> Node.js</li>
-                    <li><i class="fas fa-check"></i> MongoDB</li>
-                    <li><i class="fas fa-check"></i> Stripe / Mobile Money</li>
-                </ul>
-            </div>
-            <div class="info-bloc">
-                <h4><i class="fas fa-star"></i> Fonctionnalités clés</h4>
-                <ul>
-                    <li><i class="fas fa-check-circle"></i> Gestion de stock</li>
-                    <li><i class="fas fa-check-circle"></i> Paiement sécurisé</li>
-                    <li><i class="fas fa-check-circle"></i> Suivi des commandes</li>
-                    <li><i class="fas fa-check-circle"></i> Tableau de bord admin</li>
-                </ul>
-            </div>
-        </div>
-        <a href="#" class="btn-voir-projet"><i class="fas fa-external-link-alt"></i> Voir le projet</a>
-    </div>
+<section class="section portfolio" id="portfolio">
+  <div class="section-heading">
+    <span class="tag">NOS RÉALISATIONS</span>
+    <h2>Notre <span>portfolio</span></h2>
+    <p>Quelques projets et créations.</p>
+  </div>
+
+  <div class="filters">
+    <button class="filter active" data-filter="all">Tout</button>
+    <button class="filter" data-filter="web">Sites web</button>
+    <button class="filter" data-filter="design">Design graphique</button>
+    <button class="filter" data-filter="logo">Logos</button>
+  </div>
+
+  <div class="portfolio-grid">
+    <article class="project" data-category="web">
+      <img src="images/fasoart.webp" alt="Site web FasoArt" loading="lazy">
+      <div><span>Site web</span><h3>FasoArt</h3><a href="https://art.ct.ws" target="_blank" rel="noopener">Visiter le site ↗</a></div>
+    </article>
+
+    <article class="project" data-category="design">
+      <img src="images/affiche1.webp" alt="Affiche publicitaire" loading="lazy">
+      <div><span>Design graphique</span><h3>Affiche publicitaire</h3></div>
+    </article>
+
+    <article class="project" data-category="logo">
+      <img src="images/logo1.png" alt="Création de logo" loading="lazy">
+      <div><span>Identité visuelle</span><h3>Création de logo</h3></div>
+    </article>
+
+    <article class="project" data-category="web">
+      <img src="images/site2.webp" alt="Projet de site web" loading="lazy">
+      <div><span>Site web</span><h3>Projet web</h3></div>
+    </article>
+
+    <article class="project" data-category="design">
+      <img src="images/affiche2.webp" alt="Création graphique" loading="lazy">
+      <div><span>Design graphique</span><h3>Communication visuelle</h3></div>
+    </article>
+
+    <article class="project" data-category="logo">
+      <img src="images/logo2.png" alt="Logo professionnel" loading="lazy">
+      <div><span>Identité visuelle</span><h3>Logo professionnel</h3></div>
+    </article>
+  </div>
 </section>
 
-<!-- Projet 2 -->
-<section id="projet-2" class="page">
-    <div class="projet-detail">
-        <div class="back-link" data-page="portfolio"><i class="fas fa-arrow-left"></i> Retour au portfolio</div>
-        <h2>Application de santé</h2>
-        <p><strong>Application mobile de suivi des patients avec prise de rendez-vous, rappels et télémédecine.</strong></p>
-        <div class="galerie">
-            <img src="https://via.placeholder.com/400x300/f39c12/ffffff?text=Écran+Connexion" alt="Connexion">
-            <img src="https://via.placeholder.com/400x300/2980b9/ffffff?text=Tableau+de+bord" alt="Tableau de bord">
-            <img src="https://via.placeholder.com/400x300/1f618d/ffffff?text=Rendez-vous" alt="Rendez-vous">
-            <img src="https://via.placeholder.com/400x300/e67e22/ffffff?text=Téléconsultation" alt="Téléconsultation">
-        </div>
-        <div class="infos-projet">
-            <div class="info-bloc">
-                <h4><i class="fas fa-info-circle"></i> Détails</h4>
-                <ul>
-                    <li><i class="fas fa-user"></i> Client : Hôpital de Dédougou</li>
-                    <li><i class="far fa-calendar-alt"></i> Année : 2025</li>
-                    <li><i class="fas fa-clock"></i> Durée : 4 mois</li>
-                    <li><i class="fas fa-tag"></i> Catégorie : Santé mobile</li>
-                </ul>
-            </div>
-            <div class="info-bloc">
-                <h4><i class="fas fa-code"></i> Technologies</h4>
-                <ul>
-                    <li><i class="fas fa-check"></i> Flutter</li>
-                    <li><i class="fas fa-check"></i> Firebase</li>
-                    <li><i class="fas fa-check"></i> API REST</li>
-                    <li><i class="fas fa-check"></i> Notifications push</li>
-                </ul>
-            </div>
-            <div class="info-bloc">
-                <h4><i class="fas fa-star"></i> Fonctionnalités clés</h4>
-                <ul>
-                    <li><i class="fas fa-check-circle"></i> Prise de rendez-vous</li>
-                    <li><i class="fas fa-check-circle"></i> Rappels automatiques</li>
-                    <li><i class="fas fa-check-circle"></i> Télémédecine</li>
-                    <li><i class="fas fa-check-circle"></i> Dossier patient</li>
-                </ul>
-            </div>
-        </div>
-        <a href="#" class="btn-voir-projet"><i class="fas fa-external-link-alt"></i> Voir le projet</a>
-    </div>
+<section class="section process">
+  <div class="section-heading">
+    <span class="tag">NOTRE MÉTHODE</span>
+    <h2>Comment nous <span>travaillons</span></h2>
+  </div>
+
+  <div class="process-grid">
+    <div><b>01</b><h3>Écoute</h3><p>Comprendre votre besoin et vos objectifs.</p></div>
+    <div><b>02</b><h3>Conception</h3><p>Imaginer une solution adaptée à votre projet.</p></div>
+    <div><b>03</b><h3>Réalisation</h3><p>Créer et développer votre solution.</p></div>
+    <div><b>04</b><h3>Livraison</h3><p>Vous remettre un résultat professionnel.</p></div>
+  </div>
 </section>
 
-<!-- Projet 3 -->
-<section id="projet-3" class="page">
-    <div class="projet-detail">
-        <div class="back-link" data-page="portfolio"><i class="fas fa-arrow-left"></i> Retour au portfolio</div>
-        <h2>Site Mairie de Dédougou</h2>
-        <p><strong>Refonte complète du site officiel avec espace citoyen, actualités et formulaires en ligne.</strong></p>
-        <div class="galerie">
-            <img src="https://via.placeholder.com/400x300/1f618d/ffffff?text=Accueil+Mairie" alt="Accueil">
-            <img src="https://via.placeholder.com/400x300/2980b9/ffffff?text=Actualités" alt="Actualités">
-            <img src="https://via.placeholder.com/400x300/f39c12/ffffff?text=Espace+Citoyen" alt="Espace citoyen">
-            <img src="https://via.placeholder.com/400x300/e67e22/ffffff?text=Formulaires" alt="Formulaires">
-        </div>
-        <div class="infos-projet">
-            <div class="info-bloc">
-                <h4><i class="fas fa-info-circle"></i> Détails</h4>
-                <ul>
-                    <li><i class="fas fa-user"></i> Client : Mairie de Dédougou</li>
-                    <li><i class="far fa-calendar-alt"></i> Année : 2024</li>
-                    <li><i class="fas fa-clock"></i> Durée : 2 mois</li>
-                    <li><i class="fas fa-tag"></i> Catégorie : Site institutionnel</li>
-                </ul>
-            </div>
-            <div class="info-bloc">
-                <h4><i class="fas fa-code"></i> Technologies</h4>
-                <ul>
-                    <li><i class="fas fa-check"></i> WordPress</li>
-                    <li><i class="fas fa-check"></i> PHP</li>
-                    <li><i class="fas fa-check"></i> MySQL</li>
-                    <li><i class="fas fa-check"></i> SEO</li>
-                </ul>
-            </div>
-            <div class="info-bloc">
-                <h4><i class="fas fa-star"></i> Fonctionnalités clés</h4>
-                <ul>
-                    <li><i class="fas fa-check-circle"></i> Espace citoyen</li>
-                    <li><i class="fas fa-check-circle"></i> Publication d'actualités</li>
-                    <li><i class="fas fa-check-circle"></i> Formulaires en ligne</li>
-                    <li><i class="fas fa-check-circle"></i> Multilingue</li>
-                </ul>
-            </div>
-        </div>
-        <a href="#" class="btn-voir-projet"><i class="fas fa-external-link-alt"></i> Voir le projet</a>
+<section class="section contact" id="contact">
+  <div class="section-heading">
+    <span class="tag">PARLONS DE VOTRE PROJET</span>
+    <h2>Contactez <span>BAOBAB DIGITAL</span></h2>
+    <p>Un projet ? Discutons-en.</p>
+  </div>
+
+  <div class="contact-grid">
+    <div class="contact-info">
+      <a href="https://wa.me/22673390711" target="_blank" rel="noopener">
+        <strong>WhatsApp</strong><span>+226 73 39 07 11</span>
+      </a>
+      <a href="mailto:dayoclovis.ntic@gmail.com">
+        <strong>Email</strong><span>dayoclovis.ntic@gmail.com</span>
+      </a>
+      <div><strong>Localisation</strong><span>Dédougou, Burkina Faso</span></div>
     </div>
+
+    <form id="contactForm">
+      <input id="name" type="text" placeholder="Votre nom" required>
+      <input id="subject" type="text" placeholder="Sujet de votre projet" required>
+      <textarea id="message" placeholder="Décrivez votre projet..." required></textarea>
+      <button class="btn" type="submit">Envoyer sur WhatsApp ↗</button>
+    </form>
+  </div>
 </section>
+</main>
 
-<!-- Projet 4 -->
-<section id="projet-4" class="page">
-    <div class="projet-detail">
-        <div class="back-link" data-page="portfolio"><i class="fas fa-arrow-left"></i> Retour au portfolio</div>
-        <h2>Dashboard Analytique</h2>
-        <p><strong>Tableau de bord interactif pour le suivi des données agricoles (production, météo, prix).</strong></p>
-        <div class="galerie">
-            <img src="https://via.placeholder.com/400x300/e67e22/ffffff?text=Vue+globale" alt="Vue globale">
-            <img src="https://via.placeholder.com/400x300/2980b9/ffffff?text=Graphiques" alt="Graphiques">
-            <img src="https://via.placeholder.com/400x300/f39c12/ffffff?text=Cartes" alt="Cartes">
-            <img src="https://via.placeholder.com/400x300/1f618d/ffffff?text=Rapports" alt="Rapports">
-        </div>
-        <div class="infos-projet">
-            <div class="info-bloc">
-                <h4><i class="fas fa-info-circle"></i> Détails</h4>
-                <ul>
-                    <li><i class="fas fa-user"></i> Client : Ministère de l'Agriculture</li>
-                    <li><i class="far fa-calendar-alt"></i> Année : 2025</li>
-                    <li><i class="fas fa-clock"></i> Durée : 3 mois</li>
-                    <li><i class="fas fa-tag"></i> Catégorie : Data & BI</li>
-                </ul>
-            </div>
-            <div class="info-bloc">
-                <h4><i class="fas fa-code"></i> Technologies</h4>
-                <ul>
-                    <li><i class="fas fa-check"></i> Python</li>
-                    <li><i class="fas fa-check"></i> Dash</li>
-                    <li><i class="fas fa-check"></i> Plotly</li>
-                    <li><i class="fas fa-check"></i> PostgreSQL</li>
-                </ul>
-            </div>
-            <div class="info-bloc">
-                <h4><i class="fas fa-star"></i> Fonctionnalités clés</h4>
-                <ul>
-                    <li><i class="fas fa-check-circle"></i> Visualisation en temps réel</li>
-                    <li><i class="fas fa-check-circle"></i> Filtres dynamiques</li>
-                    <li><i class="fas fa-check-circle"></i> Export de rapports</li>
-                    <li><i class="fas fa-check-circle"></i> Alertes personnalisées</li>
-                </ul>
-            </div>
-        </div>
-        <a href="#" class="btn-voir-projet"><i class="fas fa-external-link-alt"></i> Voir le projet</a>
-    </div>
-</section>
-
-<!-- ===== PAGE ÉQUIPE ===== -->
-<section id="equipe" class="page">
-    <h2 style="color: var(--bleu);"><i class="fas fa-users" style="color: var(--orange);"></i> Notre Équipe</h2>
-    <p>Cliquez sur une carte pour découvrir le profil complet.</p>
-    <div class="team-grid">
-        <div class="carte-pro" data-type="equipe" data-id="1">
-            <div class="avatar"><i class="fas fa-user-tie"></i></div>
-            <h3>Kévin SANOU</h3>
-            <div class="poste">Fondateur</div>
-            <div class="contact-info">
-                <i class="fas fa-phone"></i> +226 69 69 69 24<br>
-                <i class="fas fa-envelope"></i> ks@cd-digital.bf
-            </div>
-        </div>
-        <div class="carte-pro" data-type="equipe" data-id="2">
-            <div class="avatar"><i class="fas fa-user-graduate"></i></div>
-            <h3>Ali HEMA</h3>
-            <div class="poste">Directeur Technique</div>
-            <div class="contact-info">
-                <i class="fas fa-phone"></i> +226 56 32 30 77<br>
-                <i class="fas fa-envelope"></i> ah@cd-digital.bf
-            </div>
-        </div>
-        <div class="carte-pro" data-type="equipe" data-id="3">
-            <div class="avatar"><i class="fas fa-user-astronaut"></i></div>
-            <h3>Léon SANOU</h3>
-            <div class="poste">Lead Designer</div>
-            <div class="contact-info">
-                <i class="fas fa-phone"></i> +226 67 28 22 63<br>
-                <i class="fas fa-envelope"></i> ls@cd-digital.bf
-            </div>
-        </div>
-        <div class="carte-pro" data-type="equipe" data-id="4">
-            <div class="avatar"><i class="fas fa-user-cog"></i></div>
-            <h3>Clovis DAYO</h3>
-            <div class="poste">Chef de projet</div>
-            <div class="contact-info">
-                <i class="fas fa-phone"></i> +226 55 30 31 11<br>
-                <i class="fas fa-envelope"></i> clovisdayo1@cd-digital.bf
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- ===== PAGE FORMATIONS ===== -->
-<section id="formations" class="page">
-    <h2 style="color: var(--bleu);"><i class="fas fa-graduation-cap" style="color: var(--orange);"></i> Formations & Inscriptions</h2>
-    <p>Inscrivez-vous à nos prochaines sessions de formation. Places limitées !</p>
-    <div class="formation-grid">
-        <div class="formation-card">
-            <div>
-                <h3>Développement Web Full‑Stack</h3>
-                <div class="meta">
-                    <span><i class="far fa-calendar-alt"></i> Début : 15 oct. 2026</span>
-                    <span><i class="far fa-clock"></i> 8 semaines</span>
-                </div>
-                <div class="meta">
-                    <span><i class="fas fa-map-marker-alt"></i> Dédougou, Secteur 2</span>
-                    <span><i class="fas fa-users"></i> 12 places</span>
-                </div>
-                <p>Maîtrisez HTML/CSS, JavaScript, PHP et MySQL pour créer des applications web complètes.</p>
-                <div class="prix">75 000 FCFA <small>/ participant</small></div>
-            </div>
-            <button class="btn-inscription" data-formation="Développement Web Full‑Stack" data-duree="8 semaines" data-debut="15 octobre 2026" data-prix="75 000 FCFA">
-                <i class="fas fa-user-plus"></i> S'inscrire
-            </button>
-        </div>
-
-        <div class="formation-card">
-            <div>
-                <h3>Marketing Digital</h3>
-                <div class="meta">
-                    <span><i class="far fa-calendar-alt"></i> Début : 1 nov. 2026</span>
-                    <span><i class="far fa-clock"></i> 6 semaines</span>
-                </div>
-                <div class="meta">
-                    <span><i class="fas fa-map-marker-alt"></i> Dédougou, Secteur 2</span>
-                    <span><i class="fas fa-users"></i> 15 places</span>
-                </div>
-                <p>SEO, réseaux sociaux, Google Ads, emailing et analyse de données pour booster votre présence en ligne.</p>
-                <div class="prix">60 000 FCFA <small>/ participant</small></div>
-            </div>
-            <button class="btn-inscription" data-formation="Marketing Digital" data-duree="6 semaines" data-debut="1 novembre 2026" data-prix="60 000 FCFA">
-                <i class="fas fa-user-plus"></i> S'inscrire
-            </button>
-        </div>
-
-        <div class="formation-card">
-            <div>
-                <h3>Design UI/UX</h3>
-                <div class="meta">
-                    <span><i class="far fa-calendar-alt"></i> Début : 10 nov. 2026</span>
-                    <span><i class="far fa-clock"></i> 5 semaines</span>
-                </div>
-                <div class="meta">
-                    <span><i class="fas fa-map-marker-alt"></i> Dédougou, Secteur 2</span>
-                    <span><i class="fas fa-users"></i> 10 places</span>
-                </div>
-                <p>Concevez des interfaces intuitives avec Figma, du wireframe au prototype interactif.</p>
-                <div class="prix">55 000 FCFA <small>/ participant</small></div>
-            </div>
-            <button class="btn-inscription" data-formation="Design UI/UX" data-duree="5 semaines" data-debut="10 novembre 2026" data-prix="55 000 FCFA">
-                <i class="fas fa-user-plus"></i> S'inscrire
-            </button>
-        </div>
-
-        <div class="formation-card">
-            <div>
-                <h3>Gestion de Projet Agile</h3>
-                <div class="meta">
-                    <span><i class="far fa-calendar-alt"></i> Début : 20 nov. 2026</span>
-                    <span><i class="far fa-clock"></i> 4 semaines</span>
-                </div>
-                <div class="meta">
-                    <span><i class="fas fa-map-marker-alt"></i> Dédougou, Secteur 2</span>
-                    <span><i class="fas fa-users"></i> 8 places</span>
-                </div>
-                <p>Maîtrisez Scrum et Kanban, gérez vos équipes et pilotez vos projets numériques efficacement.</p>
-                <div class="prix">50 000 FCFA <small>/ participant</small></div>
-            </div>
-            <button class="btn-inscription" data-formation="Gestion de Projet Agile" data-duree="4 semaines" data-debut="20 novembre 2026" data-prix="50 000 FCFA">
-                <i class="fas fa-user-plus"></i> S'inscrire
-            </button>
-        </div>
-    </div>
-    <div style="margin-top: 2rem; background: var(--gris-clair); padding: 1.5rem; border-radius: 15px; text-align:center;">
-        <p><i class="fas fa-info-circle" style="color: var(--orange);"></i> Les inscriptions se font en ligne. Un conseiller vous contactera pour finaliser votre dossier.</p>
-    </div>
-</section>
-
-<!-- ===== PAGE STATISTIQUES ===== -->
-<section id="stats" class="page">
-    <h2 style="color: var(--bleu);"><i class="fas fa-chart-bar" style="color: var(--orange);"></i> Nos Statistiques</h2>
-    <p>Quelques chiffres qui reflètent notre engagement et notre impact.</p>
-    <div class="stats-grid">
-        <div class="stat-item">
-            <div class="number" data-target="12">0</div>
-            <div class="label">Projets réalisés</div>
-            <div class="progress-wrapper"><div class="progress-bar" style="width: 80%;"></div></div>
-        </div>
-        <div class="stat-item">
-            <div class="number" data-target="8">0</div>
-            <div class="label">Formations terminées</div>
-            <div class="progress-wrapper"><div class="progress-bar" style="width: 65%;"></div></div>
-        </div>
-        <div class="stat-item">
-            <div class="number" data-target="76">0</div>
-            <div class="label">Personnes formées</div>
-            <div class="progress-wrapper"><div class="progress-bar" style="width: 90%;"></div></div>
-        </div>
-        <div class="stat-item">
-            <div class="number">98%</div>
-            <div class="label">Satisfaction client</div>
-            <div class="progress-wrapper"><div class="progress-bar" style="width: 98%;"></div></div>
-        </div>
-    </div>
-</section>
-
-<!-- ===== PAGE CONTACT ===== -->
-<section id="contact" class="page">
-    <h2 style="color: var(--bleu);"><i class="fas fa-envelope" style="color: var(--orange);"></i> Contactez-nous</h2>
-    <p>Nous sommes situés à Dédougou. N'hésitez pas à nous rendre visite ou à nous écrire.</p>
-    <div class="contact-wrapper">
-        <div class="contact-info">
-            <h3><i class="fas fa-address-card"></i> Coordonnées</h3>
-            <p><i class="fas fa-map-pin"></i> Dédougou, Secteur 2</p>
-            <p><i class="fas fa-phone"></i> +226 55 30 31 11</p>
-            <p><i class="fas fa-envelope"></i> contact@cd-digital.bf</p>
-            <p><i class="fas fa-globe"></i> www.cd-digital.bf</p>
-            <p><i class="fas fa-clock"></i> Lun-Ven 8h-18h | Sam 9h-13h</p>
-            <p style="margin-top:1rem;"><strong>GPS :</strong> 12.4655071, -3.4618266</p>
-        </div>
-        <div class="map-container">
-            <iframe 
-                src="https://www.google.com/maps?q=12.4655071,-3.4618266&z=15&output=embed" 
-                allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
-            </iframe>
-        </div>
-    </div>
-
-    <div class="contact-form-container">
-        <h3><i class="fas fa-paper-plane" style="color: var(--orange);"></i> Envoyez-nous un message</h3>
-        <form class="contact-form" id="contactForm">
-            <div class="form-row">
-                <input type="text" name="nom" placeholder="Votre nom complet" required>
-                <input type="email" name="email" placeholder="Votre adresse email" required>
-            </div>
-            <input type="text" name="sujet" placeholder="Sujet de votre message" required>
-            <textarea name="message" placeholder="Votre message..." required></textarea>
-            <button type="submit"><i class="fas fa-paper-plane"></i> Envoyer le message</button>
-        </form>
-    </div>
-</section>
-
-<!-- ===== FOOTER ===== -->
-<footer class="footer-professionnel">
-    <div class="newsletter-section">
-        <div class="newsletter-text">
-            <h4><i class="fas fa-envelope-open-text"></i> Abonnez-vous à notre newsletter</h4>
-            <p>Recevez nos actualités, offres et conseils directement dans votre boîte mail.</p>
-        </div>
-        <form class="newsletter-form" id="newsletterForm">
-            <input type="email" placeholder="Votre adresse email" required>
-            <button type="submit"><i class="fas fa-check"></i> S'abonner</button>
-        </form>
-    </div>
-
-    <div class="footer-container">
-        <div class="footer-col">
-            <h3>CD-<span>Digital</span></h3>
-            <p class="footer-description">
-                Votre partenaire digital à Dédougou. Nous accompagnons les entreprises dans leur transformation numérique avec des solutions web, marketing et design sur mesure.
-            </p>
-        </div>
-        <div class="footer-col">
-            <h4>Liens rapides</h4>
-            <ul>
-                <li><a href="#accueil">Accueil</a></li>
-                <li><a href="#portfolio">Portfolio</a></li>
-                <li><a href="#equipe">Équipe</a></li>
-                <li><a href="#formations">Formations</a></li>
-                <li><a href="#stats">Statistiques</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </div>
-        <div class="footer-col">
-            <h4>Nous contacter</h4>
-            <ul class="footer-contact">
-                <li><i class="fas fa-map-marker-alt"></i> Dédougou, Burkina Faso</li>
-                <li><i class="fas fa-phone"></i> +226 73 39 07 11</li>
-                <li><i class="fas fa-envelope"></i> contact@cd-digital.bf</li>
-                <li><i class="fas fa-clock"></i> Lun‑Ven 8h‑18h</li>
-            </ul>
-        </div>
-        <div class="footer-col">
-            <h4>Suivez‑nous</h4>
-            <div class="socials">
-                <a href="#"><i class="fab fa-facebook-f"></i></a>
-                <a href="#"><i class="fab fa-twitter"></i></a>
-                <a href="#"><i class="fab fa-linkedin-in"></i></a>
-                <a href="#"><i class="fab fa-instagram"></i></a>
-            </div>
-            <div class="footer-copyright">
-                <p>&copy; 2026 CD-Digital – Tous droits réservés</p>
-                <p style="font-size:0.8rem; opacity:0.8; margin-top:0.3rem;">
-                    Conçu avec <i class="fas fa-heart" style="color: var(--orange);"></i> par l'équipe CD-Digital
-                </p>
-            </div>
-        </div>
-    </div>
+<footer>
+  <a href="#accueil" class="footer-brand">BAOBAB DIGITAL</a>
+  <p>Le digital au service de vos idées.</p>
+  <small>© <span id="year"></span> BAOBAB DIGITAL. Tous droits réservés.</small>
 </footer>
 
-<!-- ===== MODAL ===== -->
-<div id="modal" class="modal">
-    <div class="modal-content">
-        <span class="close" id="closeModal">&times;</span>
-        <div id="modalBody"></div>
-    </div>
-</div>
+<a class="whatsapp" href="https://wa.me/22673390711" target="_blank" rel="noopener" aria-label="Contacter sur WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M20 11.5a8.2 8.2 0 0 1-12.2 7.1L4 20l1.4-3.6A8.2 8.2 0 1 1 20 11.5Z"/>
+    <path d="M9 8.5c.3-.5.6-.5.9-.1l.8 1.2c.2.3.1.5-.1.8l-.5.5c.6 1.2 1.5 2.1 2.7 2.7l.5-.6c.2-.2.5-.3.8-.1l1.2.8c.4.3.4.6.1.9-.4.6-1 1-1.7 1-2.5-.2-5.7-3.4-5.9-5.9 0-.5.5-1 1.2-1.2Z"/>
+  </svg>
+</a>
 
-<script>
-    // ===== DONNÉES =====
-    const data = {
-        equipe: {
-            1: { nom: "Kévin SANOU", poste: "Fondateur", bio: "Ingénieur en informatique, passionné par les technologies émergentes. Il a fondé CD-Digital pour apporter des solutions digitales innovantes au Burkina Faso.", competences: "Leadership, Stratégie, Architecture logicielle", email: "ks@cd-digital.bf", telephone: "+226 69 69 69 24" },
-            2: { nom: "Ali HEMA", poste: "Directeur Technique", bio: "Expert en développement web et mobile, il supervise tous les projets techniques et garantit la qualité des livrables.", competences: "React, Node.js, DevOps, Gestion de projet", email: "ah@cd-digital.bf", telephone: "+226 56 32 30 77" },
-            3: { nom: "Léon SANOU", poste: "Lead Designer", bio: "Designer UI/UX avec une sensibilité pour l'expérience utilisateur et l'identité visuelle des marques.", competences: "Figma, Adobe Creative Suite, Prototypage", email: "ls@cd-digital.bf", telephone: "+226 67 28 22 63" },
-            4: { nom: "Clovis DAYO", poste: "Chef de projet", bio: "Certifié PMP, il assure la coordination des équipes et le suivi des délais pour chaque projet.", competences: "Agile, Scrum, Communication, Planification", email: "clovisdayo1@cd-digital.bf", telephone: "+226 55 30 31 11" }
-        },
-        services: {
-            devweb: { titre: "Développement Web", icone: "fa-code", description: "Nous concevons des sites web et applications sur mesure, adaptés à vos besoins et à votre secteur d'activité.", details: ["Sites vitrine, e‑commerce, portails institutionnels", "Applications web progressives (PWA)", "API RESTful et intégrations tierces", "Maintenance et hébergement sécurisé"], technologies: "React, Vue.js, Laravel, Symfony, Node.js, MySQL, MongoDB", avantages: "Performance, scalabilité, design responsive, SEO optimisé." },
-            marketing: { titre: "Marketing Digital", icone: "fa-chart-line", description: "Boostez votre visibilité en ligne grâce à des stratégies de marketing digital sur mesure.", details: ["Référencement naturel (SEO) et payant (SEA)", "Gestion des réseaux sociaux (Facebook, Instagram, LinkedIn)", "Campagnes d'emailing et marketing automation", "Analyse de données et reporting"], technologies: "Google Analytics, Ads, Mailchimp, Hootsuite", avantages: "Augmentation du trafic, génération de leads, notoriété de marque." },
-            design: { titre: "Design UI/UX", icone: "fa-paint-brush", description: "Nous créons des interfaces utilisateur intuitives et esthétiques qui offrent une expérience utilisateur exceptionnelle.", details: ["Audit UX et tests utilisateurs", "Wireframing et prototypage (Figma, Adobe XD)", "Design d'interfaces (UI) et chartes graphiques", "Design system et composants réutilisables"], technologies: "Figma, Adobe Creative Suite, Sketch, InVision", avantages: "Amélioration du taux de conversion, réduction des abandons, satisfaction utilisateur." },
-            conseil: { titre: "Conseil Stratégique", icone: "fa-handshake", description: "Nous vous accompagnons dans votre transformation digitale avec une approche stratégique et pragmatique.", details: ["Audit de votre maturité numérique", "Définition d'une feuille de route digitale", "Accompagnement au changement et formation des équipes", "Veille technologique et innovation"], technologies: "Méthodologies Agile, Lean Startup, Design Thinking", avantages: "Alignement des objectifs business et technologie, gain d'efficacité, réduction des risques." }
-        }
-    };
+<button id="topBtn" class="top-btn" aria-label="Retour en haut">
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path d="m6 14 6-6 6 6"/>
+  </svg>
+</button>
 
-    // ===== GESTION DES PAGES =====
-    const pages = document.querySelectorAll('.page');
-    const navLinks = document.querySelectorAll('nav ul li a');
-    const sidebarLinks = document.querySelectorAll('.sidebar ul li a');
-
-    function showPage(pageId, pushHistory = true) {
-        pages.forEach(p => p.classList.remove('active'));
-        const target = document.getElementById(pageId);
-        if (target) target.classList.add('active');
-        const allLinks = [...navLinks, ...sidebarLinks];
-        allLinks.forEach(link => {
-            link.classList.remove('active');
-            if (link.getAttribute('href') === '#' + pageId) link.classList.add('active');
-        });
-        if (pushHistory && window.location.hash !== '#' + pageId) {
-            history.pushState({ page: pageId }, '', '#' + pageId);
-        }
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        closeSidebar();
-    }
-
-    navLinks.forEach(link => link.addEventListener('click', function(e) { e.preventDefault(); const id = this.getAttribute('href').substring(1); if (id) showPage(id, true); }));
-    sidebarLinks.forEach(link => link.addEventListener('click', function(e) { e.preventDefault(); const id = this.getAttribute('href').substring(1); if (id) showPage(id, true); }));
-    window.addEventListener('popstate', function() { const hash = window.location.hash.substring(1); if (hash) showPage(hash, false); else showPage('accueil', false); });
-
-    const ctaButton = document.querySelector('.cta-button[data-page]');
-    if (ctaButton) ctaButton.addEventListener('click', function() { const page = this.dataset.page; if (page) showPage(page, true); });
-
-    // ===== SERVICES =====
-    const serviceCards = document.querySelectorAll('.service-card');
-    const detailPage = document.getElementById('service-detail');
-    const detailContent = document.getElementById('serviceDetailContent');
-
-    serviceCards.forEach(card => {
-        card.addEventListener('click', function() {
-            const serviceKey = this.dataset.service;
-            const service = data.services[serviceKey];
-            if (!service) return;
-            let html = `
-                <i class="fas ${service.icone}"></i>
-                <h2>${service.titre}</h2>
-                <p><strong>${service.description}</strong></p>
-                <h3 style="color:var(--bleu); margin-top:1.5rem;">Prestations incluses :</h3>
-                <ul>${service.details.map(d => `<li><i class="fas fa-check-circle"></i> ${d}</li>`).join('')}</ul>
-                <h3 style="color:var(--bleu); margin-top:1.5rem;">Technologies utilisées :</h3>
-                <p>${service.technologies}</p>
-                <h3 style="color:var(--bleu); margin-top:1.5rem;">Avantages :</h3>
-                <p>${service.avantages}</p>
-            `;
-            detailContent.innerHTML = html;
-            pages.forEach(p => p.classList.remove('active'));
-            detailPage.classList.add('active');
-            [...navLinks, ...sidebarLinks].forEach(link => link.classList.remove('active'));
-            history.pushState({ page: 'service-detail' }, '', '#service-detail');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-            closeSidebar();
-        });
-    });
-
-    // ===== PORTFOLIO =====
-    document.querySelectorAll('.portfolio-item').forEach(item => {
-        item.addEventListener('click', function() { const id = this.dataset.projet; if (id) showPage('projet-' + id, true); });
-    });
-    document.querySelectorAll('.projet-detail .back-link').forEach(btn => {
-        btn.addEventListener('click', function() { showPage('portfolio', true); });
-    });
-
-    // ===== MODAL =====
-    const modal = document.getElementById('modal');
-    const modalBody = document.getElementById('modalBody');
-    const closeBtn = document.getElementById('closeModal');
-
-    function openModal(type, id, extra) {
-        let html = '';
-        if (type === 'equipe') {
-            const item = data.equipe[id];
-            if (!item) return;
-            html = `
-                <h2>${item.nom}</h2>
-                <div class="detail-item"><i class="fas fa-briefcase"></i> ${item.poste}</div>
-                <div class="detail-item"><i class="fas fa-user"></i> ${item.bio}</div>
-                <div class="detail-item"><i class="fas fa-star"></i> Compétences : ${item.competences}</div>
-                <div class="detail-item"><i class="fas fa-envelope"></i> ${item.email}</div>
-                <div class="detail-item"><i class="fas fa-phone"></i> ${item.telephone}</div>
-            `;
-        } else if (type === 'formation' && extra) {
-            html = `
-                <h2>Inscription : ${extra.titre}</h2>
-                <div class="detail-item"><i class="fas fa-clock"></i> Durée : ${extra.duree}</div>
-                <div class="detail-item"><i class="far fa-calendar-alt"></i> Début : ${extra.debut}</div>
-                <div class="detail-item"><i class="fas fa-money-bill-wave"></i> Tarif : ${extra.prix}</div>
-                <p style="margin-top:1rem;">Remplissez le formulaire ci-dessous pour vous inscrire. Un conseiller vous contactera pour finaliser votre dossier.</p>
-                <form id="inscriptionForm">
-                    <input type="text" name="nom" placeholder="Nom complet" required>
-                    <input type="email" name="email" placeholder="Adresse email" required>
-                    <input type="tel" name="telephone" placeholder="Téléphone" required>
-                    <select name="niveau" required>
-                        <option value="">-- Niveau actuel --</option>
-                        <option value="debutant">Débutant</option>
-                        <option value="intermediaire">Intermédiaire</option>
-                        <option value="avance">Avancé</option>
-                    </select>
-                    <button type="submit"><i class="fas fa-paper-plane"></i> Envoyer mon inscription</button>
-                </form>
-            `;
-        }
-        modalBody.innerHTML = html;
-        modal.style.display = 'block';
-        document.body.style.overflow = 'hidden';
-        if (type === 'formation') {
-            const form = document.getElementById('inscriptionForm');
-            if (form) form.addEventListener('submit', function(e) { e.preventDefault(); alert('✅ Merci ! Votre demande d\'inscription a bien été envoyée. Nous vous contacterons très prochainement.'); closeModalFunc(); });
-        }
-    }
-    function closeModalFunc() { modal.style.display = 'none'; document.body.style.overflow = 'auto'; }
-
-    document.querySelectorAll('.carte-pro').forEach(card => card.addEventListener('click', function() { const id = this.dataset.id; if (id) openModal('equipe', id); }));
-    document.querySelectorAll('.btn-inscription').forEach(btn => btn.addEventListener('click', function(e) { e.stopPropagation(); openModal('formation', null, { titre: this.dataset.formation, duree: this.dataset.duree, debut: this.dataset.debut, prix: this.dataset.prix }); }));
-    closeBtn.addEventListener('click', closeModalFunc);
-    window.addEventListener('click', function(e) { if (e.target === modal) closeModalFunc(); });
-    document.addEventListener('keydown', function(e) { if (e.key === 'Escape' && modal.style.display === 'block') closeModalFunc(); });
-
-    // ===== SIDEBAR =====
-    const menuToggle = document.getElementById('menuToggle');
-    const sidebar = document.getElementById('sidebar');
-    const closeSidebarBtn = document.getElementById('closeSidebar');
-    const overlay = document.getElementById('overlay');
-    function openSidebar() { sidebar.classList.add('open'); overlay.classList.add('active'); document.body.style.overflow = 'hidden'; }
-    function closeSidebar() { sidebar.classList.remove('open'); overlay.classList.remove('active'); document.body.style.overflow = 'auto'; }
-    menuToggle.addEventListener('click', openSidebar);
-    closeSidebarBtn.addEventListener('click', closeSidebar);
-    overlay.addEventListener('click', closeSidebar);
-
-    // ===== MODE SOMBRE =====
-    const themeToggle = document.getElementById('themeToggle');
-    const themeIcon = themeToggle.querySelector('i');
-    const savedTheme = localStorage.getItem('cd-digital-theme');
-    if (savedTheme === 'dark') { document.body.classList.add('dark-mode'); themeIcon.classList.remove('fa-moon'); themeIcon.classList.add('fa-sun'); }
-    themeToggle.addEventListener('click', function() {
-        document.body.classList.toggle('dark-mode');
-        if (document.body.classList.contains('dark-mode')) {
-            themeIcon.classList.remove('fa-moon'); themeIcon.classList.add('fa-sun');
-            localStorage.setItem('cd-digital-theme', 'dark');
-        } else {
-            themeIcon.classList.remove('fa-sun'); themeIcon.classList.add('fa-moon');
-            localStorage.setItem('cd-digital-theme', 'light');
-        }
-    });
-
-    // ===== RETOUR EN HAUT =====
-    const backToTop = document.getElementById('backToTop');
-    window.addEventListener('scroll', function() { if (window.scrollY > 300) backToTop.classList.add('visible'); else backToTop.classList.remove('visible'); });
-    backToTop.addEventListener('click', function() { window.scrollTo({ top: 0, behavior: 'smooth' }); });
-
-    // ===== FORMULAIRE DE CONTACT =====
-    const contactForm = document.getElementById('contactForm');
-    if (contactForm) contactForm.addEventListener('submit', function(e) { e.preventDefault(); const nom = contactForm.querySelector('input[name="nom"]').value; alert(`✅ Merci ${nom} ! Votre message a bien été envoyé. Nous vous répondrons dans les plus brefs délais.`); contactForm.reset(); });
-
-    // ===== NEWSLETTER =====
-    const newsletterForm = document.getElementById('newsletterForm');
-    if (newsletterForm) newsletterForm.addEventListener('submit', function(e) { e.preventDefault(); const email = newsletterForm.querySelector('input[type="email"]').value; alert(`✅ Merci ! L'adresse ${email} a bien été ajoutée à notre newsletter.`); newsletterForm.reset(); });
-
-    // ===== STATISTIQUES =====
-    document.addEventListener('DOMContentLoaded', function() {
-        const statNumbers = document.querySelectorAll('.stat-item .number[data-target]');
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const el = entry.target;
-                    const target = parseInt(el.getAttribute('data-target'));
-                    let current = 0;
-                    const step = Math.ceil(target / 30);
-                    const timer = setInterval(() => { current += step; if (current >= target) { current = target; clearInterval(timer); } el.textContent = current; }, 30);
-                    observer.unobserve(el);
-                }
-            });
-        }, { threshold: 0.5 });
-        statNumbers.forEach(el => observer.observe(el));
-        const hash = window.location.hash.substring(1) || 'accueil';
-        showPage(hash, false);
-    });
-</script>
+<script src="script.js"></script>
 </body>
 </html>
